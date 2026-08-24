@@ -1,39 +1,47 @@
 import { type ProductData } from '../types/Product.interface';
 
 export class Product {
-  private id: number;
-  private title: string;
-  private slug: string;
-  private price: number;
-  private category: string;
-  private image: string;
-  private description: string;
-  private inStock: boolean;
+  private readonly _id: number;
+  private readonly _title: string;
+  private readonly _slug: string;
+  private readonly _price: number;
+  private readonly _category: string;
+  private readonly _image: string;
+  private readonly _description: string;
+  private readonly _inStock: boolean;
 
   constructor(product: ProductData) {
-    this.id = product.id;
-    this.title = product.title;
-    this.slug = product.slug;
-    this.price = product.price;
-    this.category = product.category;
-    this.image = product.image;
-    this.description = product.description;
-    this.inStock = product.inStock;
+    this._id = product.id;
+    this._title = product.title;
+    this._slug = product.slug;
+    this._price = product.price;
+    this._category = product.category;
+    this._image = product.image;
+    this._description = product.description;
+    this._inStock = product.inStock;
+  }
+
+  get image() {
+    return this._image;
+  }
+
+  get description() {
+    return this._description;
   }
 
   getFormattedPrice() {
-    return this.price;
+    return this._price;
   }
 
   getSlug() {
-    return this.slug;
+    return this._slug;
   }
 
   getCategory() {
-    return this.category;
+    return this._category;
   }
 
   isInStock() {
-    return this.inStock;
+    return this._inStock;
   }
 }

@@ -1,0 +1,16 @@
+---
+import { promise } from 'astro:schema';
+import { Product } from '../models/Product';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<img
+  class="w-75 shrink-0 rounded-2xl"
+  src={product.image}
+  alt={product.description}
+/>
