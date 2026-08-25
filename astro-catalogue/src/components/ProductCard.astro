@@ -1,5 +1,5 @@
 ---
-import { promise } from 'astro:schema';
+import { promise, property } from 'astro:schema';
 import { Product } from '../models/Product';
 
 interface Props {
@@ -11,8 +11,9 @@ const { product } = Astro.props;
 
 <article
   class="product-card relative shrink-0 cursor-pointer"
-  data-category={product.category}
   data-in-stock={product.isInStock()}
+  data-price={product.price}
+  data-category={product.category}
 >
   <img
     class="product-image h-full w-70 rounded-2xl

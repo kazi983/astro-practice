@@ -125,30 +125,64 @@ const { categories } = Astro.props;
   });
 
   const form = document.querySelector('form');
-  const cards = document.querySelectorAll('.product-card');
+  const mainSet = document.querySelector(
+    '#product-carousel .product-carousel__set-main',
+  );
+
+  const cards = mainSet?.querySelectorAll('.product-card');
 
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const formData = new FormData(form);
 
-    const categories = formData.getAll('category');
-    const itemStatus = formData.get('itemStatus');
+    const selectedSort = formData.get('sort');
+    const selectedItemStatus = formData.get('itemStatus');
+    const selectedCategories = formData.getAll('category');
 
-    cards.forEach((card) => {
+    // Sort by price
+    const productContainer = document.querySelector('#productContainer');
+
+    if (cards && productContainer && selectedSort) {
+      const sortedCards = [...cards].sort((a, b) => {
+        const priceA = Number(a.getAttribute('data-price'));
+        const priceB = Number(b.getAttribute('data-price'));
+
+        if (selectedSort === 'priceAsc') {
+          return priceA - priceB;
+        }
+
+        if (selectedSort === 'priceDesc') {
+          return priceB - priceA;
+        }
+
+        return 0;
+      });
+
+      sortedCards.forEach((card) => {
+        productContainer.appendChild(card);
+      });
+      if (selectedSort === 'priceAsc') {
+      }
+    }
+
+    cards?.forEach((card) => {
       let isFiltered = false;
 
       // Filter by stock
       const inStock = card.getAttribute('data-in-stock');
 
-      if (itemStatus === 'inStock' && inStock === 'false') {
+      if (selectedItemStatus === 'inStock' && inStock === 'false') {
         isFiltered = true;
       }
 
       // Filter by categories
       const category = card.getAttribute('data-category');
 
-      if (!(categories.length === 0 || categories.includes(category ?? ''))) {
+      if (!(
+        selectedCategories.length === 0 ||
+        selectedCategories.includes(category ?? '')
+      )) {
         isFiltered = true;
       }
 
