@@ -9,15 +9,27 @@ interface Props {
 const { product } = Astro.props;
 ---
 
-<a
-  href=`/products/${product.slug}`
-  class="shrink-0 cursor-pointer
+<div class="product-card relative shrink-0 cursor-pointer">
+  <img
+    class="product-image h-full w-70 rounded-2xl
   transition-all duration-300
   hover:-translate-y-2 hover:shadow-lg"
->
-  <img
-    class="h-full w-70 rounded-2xl"
     src={product.image}
     alt={product.description}
   />
-</a>
+
+  <div
+    class="p-5 text-center product-overlay absolute inset-0 flex flex-col items-center justify-center rounded-2xl opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    <p class="text-white text-2xl font-bold">
+      {product.title}
+    </p>
+
+    <a
+      href={`/products/${product.slug}`}
+      class="mt-4 rounded-full bg-white px-5 py-2 text-black"
+    >
+      Details
+    </a>
+  </div>
+</div>

@@ -18,3 +18,12 @@
 @utility expand {
   transform: scale(1.2);
 }
+
+.product-card.is-active .product-image {
+  filter: brightness(0.4);
+}
+
+.product-card.is-active .product-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}

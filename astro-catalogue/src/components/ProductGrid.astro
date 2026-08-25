@@ -1,7 +1,7 @@
-<div class="mt-10 w-full overflow-visible js-scrollTrack">
+<div class="w-full overflow-visible">
   <div
-    class="py-5 flex w-full gap-0.5 overflow-x-auto scrollbar-hide"
     id="product-carousel"
+    class="py-5 flex w-full gap-0.5 overflow-x-auto scrollbar-hide"
   >
     {
       Array.from({ length: 3 }).flatMap(() => (
@@ -13,6 +13,7 @@
   </div>
 
   <script>
+    // Carousel motion
     const carousel = document.querySelector('#product-carousel');
 
     if (carousel) {
@@ -52,7 +53,7 @@
         lastTime = time;
 
         if (autoScrolling) {
-          carousel.scrollLeft += delta * 0.04;
+          carousel.scrollLeft += delta * 0.03;
         }
 
         requestAnimationFrame(autoScroll);
@@ -60,5 +61,28 @@
 
       requestAnimationFrame(autoScroll);
     }
+
+    // Card animation
+    const cards = document.querySelectorAll('.product-card');
+
+    if (cards) {
+      cards.forEach((card) => {
+        card.addEventListener('click', (event) => {
+          event.stopPropagation();
+
+          cards.forEach((card) => {
+            card.classList.remove('is-active');
+          });
+
+          card.classList.add('is-active');
+        });
+      });
+    }
+
+    document.addEventListener('click', () => {
+      cards.forEach((card) => {
+        card.classList.remove('is-active');
+      });
+    });
   </script>
 </div>
