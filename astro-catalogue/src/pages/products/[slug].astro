@@ -1,10 +1,10 @@
 ---
 import BaseLayoutAstroComponent from '../../layouts/BaseLayout.astro';
 import type { Product } from '../../models/Product';
-import { products } from '../index.astro';
+import { allProducts } from '../index.astro';
 
 export const getStaticPaths = () => {
-  return products.getAllProducts().map((product) => {
+  return allProducts.getAllProducts().map((product) => {
     return {
       params: { slug: product.slug },
       props: { product },

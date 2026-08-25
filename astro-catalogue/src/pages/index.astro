@@ -3,8 +3,10 @@ import BaseLayoutAstroComponent from '../layouts/BaseLayout.astro';
 import ProductCardAstroComponent from '../components/ProductCard.astro';
 import ProductGridAstroComponent from '../components/ProductGrid.astro';
 import { ProductCatalog } from '../models/ProductCatalog';
+import { formatProducts } from '../lib/app';
 
-export const products = new ProductCatalog();
+export const allProducts = new ProductCatalog();
+const formattedPosts = formatProducts(allProducts.getAllProducts());
 ---
 
 <BaseLayoutAstroComponent>
@@ -13,9 +15,9 @@ export const products = new ProductCatalog();
 
     <ProductGridAstroComponent>
       {
-        products
-          .getAllProducts()
-          .map((product) => <ProductCardAstroComponent product={product} />)
+        formattedPosts.map((product) => (
+          <ProductCardAstroComponent product={product} />
+        ))
       }
     </ProductGridAstroComponent>
   </main>

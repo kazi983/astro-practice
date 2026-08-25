@@ -25,6 +25,18 @@ export class Product {
     return this._title;
   }
 
+  get slug() {
+    return this._slug;
+  }
+
+  get price() {
+    return this._price;
+  }
+
+  get category() {
+    return this._category;
+  }
+
   get image() {
     return this._image;
   }
@@ -33,16 +45,8 @@ export class Product {
     return this._description;
   }
 
-  get slug() {
-    return this._slug;
-  }
-
-  get category() {
-    return this._category;
-  }
-
   getFormattedPrice() {
-    return this._price;
+    return new Intl.NumberFormat().format(this.price);
   }
 
   isInStock() {
