@@ -21,12 +21,8 @@ export function formatProducts(
       return acc;
     }
 
-    if (categories) {
-      for (const category of categories) {
-        if (product.category !== category) {
-          return acc;
-        }
-      }
+    if (categories.length > 0 && !categories.includes(product.category)) {
+      return acc;
     }
 
     if (sortByPrice) {
