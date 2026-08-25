@@ -43,5 +43,5 @@ export function formatProducts(
     filteredProducts.sort((a, b) => b.price - a.price);
   }
 
-  return products;
+  return filteredProducts;
 }
