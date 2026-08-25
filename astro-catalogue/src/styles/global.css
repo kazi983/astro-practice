@@ -1,7 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 @import 'tailwindcss';
 
-/* Font */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 @theme {
   --font-display: 'Instrument Serif', serif;
   --font-body: 'Geist', sans-serif;

@@ -1,10 +1,10 @@
 ---
 import BaseLayoutAstroComponent from '../../layouts/BaseLayout.astro';
 import type { Product } from '../../models/Product';
-import { allProducts } from '../index.astro';
+import { productCatalog } from '../index.astro';
 
 export const getStaticPaths = () => {
-  return allProducts.getAllProducts().map((product) => {
+  return productCatalog.getAllProducts().map((product) => {
     return {
       params: { slug: product.slug },
       props: { product },
@@ -16,7 +16,7 @@ const { product } = Astro.props;
 ---
 
 <BaseLayoutAstroComponent>
-  <main class="mx-auto max-w-6xl px-6 py-12">
+  <main class="mx-auto max-w-6xRl px-6 py-12">
     <a
       href="/"
       class="mb-10 inline-block text-sm text-gray-500 transition hover:text-black"

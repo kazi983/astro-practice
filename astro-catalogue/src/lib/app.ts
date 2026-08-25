@@ -1,11 +1,11 @@
 import { Product } from '../models/Product';
 
-type PriceSortOrder = 'asc' | 'desc';
+export type PriceSortOrder = 'priceAsc' | 'priceDesc';
 
 interface FormatProductsOptions {
   filterOutOutOfStock?: boolean;
   category?: string[];
-  sortByPrice?: PriceSortOrder;
+  sortBy?: PriceSortOrder;
 }
 
 export function formatProducts(
@@ -13,7 +13,7 @@ export function formatProducts(
   {
     filterOutOutOfStock = false,
     category: categories = [],
-    sortByPrice,
+    sortBy: sortBy,
   }: FormatProductsOptions = {},
 ): Product[] {
   const filteredProducts = products.reduce((acc: Product[], product) => {
@@ -25,17 +25,14 @@ export function formatProducts(
       return acc;
     }
 
-    if (sortByPrice) {
-    }
-
     acc.push(product);
 
     return acc;
   }, []);
 
-  if (sortByPrice === 'asc') {
+  if (sortBy === 'priceAsc') {
     filteredProducts.sort((a, b) => a.price - b.price);
-  } else if (sortByPrice === 'desc') {
+  } else if (sortBy === 'priceDesc') {
     filteredProducts.sort((a, b) => b.price - a.price);
   }
 

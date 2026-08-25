@@ -2,20 +2,48 @@
 import BaseLayoutAstroComponent from '../layouts/BaseLayout.astro';
 import ProductCardAstroComponent from '../components/ProductCard.astro';
 import ProductGridAstroComponent from '../components/ProductGrid.astro';
+import ProductFilter from '../components/ProductFilter.astro';
 import { ProductCatalog } from '../models/ProductCatalog';
-import { formatProducts } from '../lib/app';
+import { formatProducts, type PriceSortOrder } from '../lib/app';
 
-export const allProducts = new ProductCatalog();
-const formattedPosts = formatProducts(allProducts.getAllProducts());
+export const productCatalog = new ProductCatalog();
+const allProducts = productCatalog.getAllProducts();
+const allCategories = [
+  ...new Set(allProducts.map((product) => product.category)),
+];
+
+const searchParams = Astro.url.searchParams;
+
+const sortParam = searchParams.get('sort');
+const selectedSort: PriceSortOrder | undefined =
+  sortParam === 'priceAsc' || sortParam === 'priceDesc' ? sortParam : undefined;
+
+const selectedCategories = searchParams.getAll('category');
+
+const selectedItemStatus = searchParams.get('itemStatus');
+
+const isFiltered =
+  sortParam !== null ||
+  selectedCategories.length > 0 ||
+  selectedItemStatus !== null;
+
+const formattedProducts = formatProducts(allProducts, {
+  category: selectedCategories,
+  filterOutOutOfStock: selectedItemStatus !== 'all',
+  sortBy: selectedSort ?? undefined,
+});
+
+console.log(isFiltered);
 ---
 
 <BaseLayoutAstroComponent>
   <main class="mx-auto max-w-6xl px-6 py-12">
     <h1 class="text-4xl font-display">PRODUCTS</h1>
 
-    <ProductGridAstroComponent>
+    <ProductFilter categories={allCategories} />
+    <ProductGridAstroComponent isFiltered={isFiltered}>
       {
-        formattedPosts.map((product) => (
+        formattedProducts.map((product) => (
           <ProductCardAstroComponent product={product} />
         ))
       }

@@ -1,16 +1,39 @@
-<div class="w-full overflow-visible">
-  <div
-    id="product-carousel"
-    class="py-5 flex w-full gap-0.5 overflow-x-auto scrollbar-hide"
-  >
-    {
-      Array.from({ length: 3 }).flatMap(() => (
-        <div class="flex shrink-0 gap-0.5">
-          <slot />
-        </div>
-      ))
-    }
-  </div>
+---
+interface Props {
+  isFiltered?: boolean;
+}
+
+let { isFiltered } = Astro.props;
+
+// TODO test line
+// isFiltered = true;
+---
+
+<div
+  class="w-full overflow-visible h-125"
+  class:list={{
+    'overflow-visible': !isFiltered,
+    ' ': isFiltered,
+  }}
+>
+  {
+    isFiltered ? (
+      <div class="py-5 grid grid-cols-2 gap-0.5 md:grid-cols-3">
+        <slot />
+      </div>
+    ) : (
+      <div
+        id="product-carousel"
+        class="flex w-full gap-0.5 overflow-x-auto py-5 scrollbar-hide"
+      >
+        {Array.from({ length: 3 }).map(() => (
+          <div class="flex shrink-0 gap-0.5">
+            <slot />
+          </div>
+        ))}
+      </div>
+    )
+  }
 
   <script>
     // Carousel motion

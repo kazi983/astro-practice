@@ -25,6 +25,10 @@ const { product } = Astro.props;
       {product.title}
     </p>
 
+    <p class="text-white text-lg mt-1.5">
+      $ {product.getFormattedPrice()}
+    </p>
+
     <a
       href={`/products/${product.slug}`}
       class="mt-4 rounded-full bg-white px-5 py-2 text-black"
