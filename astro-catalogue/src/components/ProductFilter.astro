@@ -63,7 +63,12 @@ const { categories } = Astro.props;
             {
               categories.map((category) => (
                 <label class="flex items-center gap-3">
-                  <input type="checkbox" name="category" value={category} />
+                  <input
+                    type="checkbox"
+                    name="category"
+                    value={category}
+                    checked
+                  />
                   {category}
                 </label>
               ))
@@ -76,12 +81,12 @@ const { categories } = Astro.props;
 
           <div class="space-y-3">
             <label class="flex items-center gap-3">
-              <input type="radio" name="itemStatus" value="inStock" checked />
+              <input type="radio" name="itemStatus" value="inStock" />
               In stock only
             </label>
 
             <label class="flex items-center gap-3">
-              <input type="radio" name="itemStatus" value="all" />
+              <input type="radio" name="itemStatus" value="all" checked />
               Show all
             </label>
           </div>
@@ -121,19 +126,36 @@ const { categories } = Astro.props;
 
   const form = document.querySelector('form');
   const cards = document.querySelectorAll('.product-card');
+
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
 
     const formData = new FormData(form);
+
     const categories = formData.getAll('category');
+    const itemStatus = formData.get('itemStatus');
 
     cards.forEach((card) => {
+      let isFiltered = false;
+
+      // Filter by stock
+      const inStock = card.getAttribute('data-in-stock');
+
+      if (itemStatus === 'inStock' && inStock === 'false') {
+        isFiltered = true;
+      }
+
+      // Filter by categories
       const category = card.getAttribute('data-category');
 
-      if (categories.length === 0 || categories.includes(category ?? '')) {
-        card.classList.remove('hidden');
-      } else {
+      if (!(categories.length === 0 || categories.includes(category ?? ''))) {
+        isFiltered = true;
+      }
+
+      if (isFiltered) {
         card.classList.add('hidden');
+      } else {
+        card.classList.remove('hidden');
       }
     });
 

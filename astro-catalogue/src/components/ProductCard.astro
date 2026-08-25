@@ -12,6 +12,7 @@ const { product } = Astro.props;
 <article
   class="product-card relative shrink-0 cursor-pointer"
   data-category={product.category}
+  data-in-stock={product.isInStock()}
 >
   <img
     class="product-image h-full w-70 rounded-2xl
