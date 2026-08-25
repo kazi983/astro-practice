@@ -118,4 +118,25 @@ const { categories } = Astro.props;
       dialog.close();
     }
   });
+
+  const form = document.querySelector('form');
+  const cards = document.querySelectorAll('.product-card');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+    const categories = formData.getAll('category');
+
+    cards.forEach((card) => {
+      const category = card.getAttribute('data-category');
+
+      if (categories.length === 0 || categories.includes(category ?? '')) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    document.dispatchEvent(new CustomEvent('products:filtered'));
+  });
 </script>

@@ -17,13 +17,6 @@ const { product } = Astro.props;
 
 <BaseLayoutAstroComponent>
   <main class="mx-auto max-w-6xRl px-6 py-12">
-    <a
-      href="/"
-      class="mb-10 inline-block text-sm text-gray-500 transition hover:text-black"
-    >
-      ← Back
-    </a>
-
     <section class="grid gap-12 lg:grid-cols-2 lg:gap-20">
       <!-- Product image -->
       <div class="aspect-[4/5] overflow-hidden">
@@ -65,3 +58,9 @@ const { product } = Astro.props;
     </section>
   </main>
 </BaseLayoutAstroComponent>
+
+<script>
+  // Show back button
+  const backButton = document.querySelector('#backButton');
+  backButton?.classList.remove('hidden');
+</script>

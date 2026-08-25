@@ -9,7 +9,10 @@ interface Props {
 const { product } = Astro.props;
 ---
 
-<div class="product-card relative shrink-0 cursor-pointer">
+<article
+  class="product-card relative shrink-0 cursor-pointer"
+  data-category={product.category}
+>
   <img
     class="product-image h-full w-70 rounded-2xl
   transition-all duration-300
@@ -36,4 +39,4 @@ const { product } = Astro.props;
       Details
     </a>
   </div>
-</div>
+</article>

@@ -13,16 +13,21 @@ import '../styles/global.css';
     <meta name="generator" content={Astro.generator} />
     <title>Products</title>
   </head>
-  <body
-    class="font-display h-dvh flex items-center w-full overflow-x-hidden px-8"
-  >
-    <!-- <header>
-      <nav></nav>
-    </header> -->
+  <body class="font-display h-dvh flex flex-col w-full overflow-x-hidden">
+    <header class="max-w-6xl w-full px-6 my-5 mx-auto">
+      <a
+        href="/"
+        id="backButton"
+        class="hidden text-sm text-gray-500 transition hover:text-black"
+      >
+        ← Back
+      </a>
+    </header>
 
     <!-- main -->
-    <slot />
-
+    <main class="max-w-6xl px-6 py-12 mx-auto flex flex-col">
+      <slot />
+    </main>
     <!-- <footer>
       <small>&copy; 2026 Kazi</small>
     </footer> -->

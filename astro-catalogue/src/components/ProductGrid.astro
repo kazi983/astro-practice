@@ -1,94 +1,113 @@
----
-interface Props {
-  isFiltered?: boolean;
-}
-
-let { isFiltered } = Astro.props;
-
-// TODO test line
-// isFiltered = true;
----
-
-<div
-  class="w-full overflow-visible h-125"
-  class:list={{
-    'overflow-visible': !isFiltered,
-    ' ': isFiltered,
-  }}
->
-  {
-    isFiltered ? (
-      <div class="py-5 grid grid-cols-2 gap-0.5 md:grid-cols-3">
+<section class="flex content-center h-full w-full">
+  <div class="h-125 w-full overflow-visible">
+    <div
+      id="product-carousel"
+      class="flex w-full gap-0.5 overflow-x-auto py-5 scrollbar-hide"
+    >
+      <div class="product-carousel__set-main flex shrink-0 gap-0.5">
         <slot />
       </div>
-    ) : (
-      <div
-        id="product-carousel"
-        class="flex w-full gap-0.5 overflow-x-auto py-5 scrollbar-hide"
-      >
-        {Array.from({ length: 3 }).map(() => (
-          <div class="flex shrink-0 gap-0.5">
+
+      {
+        Array.from({ length: 2 }).map(() => (
+          <div class="product-carousel__set-sub flex shrink-0 gap-0.5">
             <slot />
           </div>
-        ))}
-      </div>
-    )
-  }
+        ))
+      }
+    </div>
 
-  <script>
-    // Carousel motion
-    const carousel = document.querySelector('#product-carousel');
+    <script>
+      const carousel = document.querySelector('#product-carousel');
 
-    if (carousel) {
-      const sets = carousel.children;
-      const setWidth = sets[0].getBoundingClientRect().width;
+      if (carousel) {
+        const mainSet = carousel.querySelector('.product-carousel__set-main');
 
-      // Starting from the second set
-      carousel.scrollLeft = setWidth;
+        const subSets = carousel.querySelectorAll('.product-carousel__set-sub');
 
-      // Infinite scroll
-      carousel.addEventListener('scroll', () => {
-        if (carousel.scrollLeft <= 0) {
-          carousel.scrollLeft += setWidth;
-        }
+        const setWidth = mainSet?.getBoundingClientRect().width ?? 0;
 
-        if (carousel.scrollLeft > setWidth * 2) {
-          carousel.scrollLeft -= setWidth;
-        }
-      });
+        // Starting from the second set
+        carousel.scrollLeft = setWidth;
 
-      // Auto scroll until user scrolls
-      let autoScrolling = true;
-      let lastTime = performance.now();
+        let isFiltered = false;
 
-      const stopAutoScroll = () => {
-        autoScrolling = false;
-      };
-      const startAutoScroll = () => {
-        autoScrolling = true;
-      };
+        // Infinite scroll
+        carousel.addEventListener('scroll', () => {
+          if (isFiltered) return;
 
-      carousel.addEventListener('mouseenter', stopAutoScroll);
-      carousel.addEventListener('mouseleave', startAutoScroll);
+          if (carousel.scrollLeft <= 0) {
+            carousel.scrollLeft += setWidth;
+          }
 
-      const autoScroll = (time: number) => {
-        const delta = time - lastTime;
-        lastTime = time;
+          if (carousel.scrollLeft > setWidth * 2) {
+            carousel.scrollLeft -= setWidth;
+          }
+        });
 
-        if (autoScrolling) {
-          carousel.scrollLeft += delta * 0.03;
-        }
+        // Auto scroll
+        let autoScrolling = true;
+        let lastTime = performance.now();
+
+        const stopAutoScroll = () => {
+          autoScrolling = false;
+        };
+        const startAutoScroll = () => {
+          autoScrolling = true;
+        };
+
+        carousel.addEventListener('mouseenter', stopAutoScroll);
+        carousel.addEventListener('mouseleave', startAutoScroll);
+
+        const autoScroll = (time: number) => {
+          const delta = time - lastTime;
+          lastTime = time;
+
+          if (autoScrolling && !isFiltered) {
+            carousel.scrollLeft += delta * 0.03;
+          }
+
+          requestAnimationFrame(autoScroll);
+        };
 
         requestAnimationFrame(autoScroll);
-      };
 
-      requestAnimationFrame(autoScroll);
-    }
+        // -------------------------
+        // Filter mode
+        // -------------------------
 
-    // Card animation
-    const cards = document.querySelectorAll('.product-card');
+        document.addEventListener('products:filtered', () => {
+          isFiltered = true;
+          autoScrolling = false;
 
-    if (cards) {
+          // Remove duplicate sets
+          subSets.forEach((set) => {
+            set.classList.add('hidden');
+          });
+
+          // Change main set from horizontal carousel to grid
+          mainSet?.classList.remove('flex', 'shrink-0');
+          mainSet?.classList.add(
+            'grid',
+            'grid-cols-2',
+            'gap-0.5',
+            'md:grid-cols-5',
+            'w-full',
+          );
+
+          // Disable horizontal scrolling
+          carousel.classList.remove('overflow-x-auto');
+          carousel.classList.add('overflow-visible');
+
+          // Show back button
+          const backButton = document.querySelector('#backButton');
+          backButton?.classList.remove('hidden');
+        });
+      }
+
+      // Card animation
+      const cards = document.querySelectorAll('.product-card');
+
       cards.forEach((card) => {
         card.addEventListener('click', (event) => {
           event.stopPropagation();
@@ -100,12 +119,12 @@ let { isFiltered } = Astro.props;
           card.classList.add('is-active');
         });
       });
-    }
 
-    document.addEventListener('click', () => {
-      cards.forEach((card) => {
-        card.classList.remove('is-active');
+      document.addEventListener('click', () => {
+        cards.forEach((card) => {
+          card.classList.remove('is-active');
+        });
       });
-    });
-  </script>
-</div>
+    </script>
+  </div>
+</section>
