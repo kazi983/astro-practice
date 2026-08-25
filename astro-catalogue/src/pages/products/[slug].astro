@@ -1,0 +1,67 @@
+---
+import BaseLayoutAstroComponent from '../../layouts/BaseLayout.astro';
+import type { Product } from '../../models/Product';
+import { products } from '../index.astro';
+
+export const getStaticPaths = () => {
+  return products.getAllProducts().map((product) => {
+    return {
+      params: { slug: product.slug },
+      props: { product },
+    };
+  });
+};
+
+const { product } = Astro.props;
+---
+
+<BaseLayoutAstroComponent>
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <a
+      href="/"
+      class="mb-10 inline-block text-sm text-gray-500 transition hover:text-black"
+    >
+      ← Back
+    </a>
+
+    <section class="grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <!-- Product image -->
+      <div class="aspect-[4/5] overflow-hidden">
+        <img
+          class="h-full w-full object-cover"
+          src={product.image}
+          alt={product.description}
+        />
+      </div>
+
+      <!-- Product information -->
+      <div class="flex flex-col justify-center">
+        <h1 class="font-display text-5xl">
+          {product.title}
+        </h1>
+
+        <p class="mt-4 text-lg">
+          ${product.getFormattedPrice()}
+        </p>
+
+        <p class="mt-8 max-w-md leading-7 text-gray-600">
+          {product.description}
+        </p>
+
+        <p class="mt-8 text-sm">
+          <span class="mr-2">
+            {product.isInStock() ? '●' : '✕'}
+          </span>
+          {product.isInStock() ? 'In stock' : 'Out of stock'}
+        </p>
+
+        <button
+          disabled={!product.isInStock()}
+          class="mt-8 w-full max-w-md border border-black py-4 text-sm tracking-wide transition hover:bg-black hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          {product.isInStock() ? 'Add to Cart' : 'Sold Out'}
+        </button>
+      </div>
+    </section>
+  </main>
+</BaseLayoutAstroComponent>

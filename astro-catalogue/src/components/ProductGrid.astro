@@ -1,3 +1,64 @@
-<div class="mt-10 flex w-full gap-0.5 overflow-x-auto">
-  <slot />
+<div class="mt-10 w-full overflow-visible js-scrollTrack">
+  <div
+    class="py-5 flex w-full gap-0.5 overflow-x-auto scrollbar-hide"
+    id="product-carousel"
+  >
+    {
+      Array.from({ length: 3 }).flatMap(() => (
+        <div class="flex shrink-0 gap-0.5">
+          <slot />
+        </div>
+      ))
+    }
+  </div>
+
+  <script>
+    const carousel = document.querySelector('#product-carousel');
+
+    if (carousel) {
+      const sets = carousel.children;
+      const setWidth = sets[0].getBoundingClientRect().width;
+
+      // Starting from the second set
+      carousel.scrollLeft = setWidth;
+
+      // Infinite scroll
+      carousel.addEventListener('scroll', () => {
+        if (carousel.scrollLeft <= 0) {
+          carousel.scrollLeft += setWidth;
+        }
+
+        if (carousel.scrollLeft > setWidth * 2) {
+          carousel.scrollLeft -= setWidth;
+        }
+      });
+
+      // Auto scroll until user scrolls
+      let autoScrolling = true;
+      let lastTime = performance.now();
+
+      const stopAutoScroll = () => {
+        autoScrolling = false;
+      };
+      const startAutoScroll = () => {
+        autoScrolling = true;
+      };
+
+      carousel.addEventListener('mouseenter', stopAutoScroll);
+      carousel.addEventListener('mouseleave', startAutoScroll);
+
+      const autoScroll = (time: number) => {
+        const delta = time - lastTime;
+        lastTime = time;
+
+        if (autoScrolling) {
+          carousel.scrollLeft += delta * 0.04;
+        }
+
+        requestAnimationFrame(autoScroll);
+      };
+
+      requestAnimationFrame(autoScroll);
+    }
+  </script>
 </div>

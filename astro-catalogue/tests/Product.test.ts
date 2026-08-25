@@ -14,6 +14,6 @@ describe('Product', () => {
       inStock: true,
     });
 
-    expect(product1.getSlug()).toBe('gold-ring-classic');
+    expect(product1.slug).toBe('gold-ring-classic');
   });
 });

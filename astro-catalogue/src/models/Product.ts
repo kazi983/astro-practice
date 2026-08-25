@@ -21,6 +21,10 @@ export class Product {
     this._inStock = product.inStock;
   }
 
+  get title() {
+    return this._title;
+  }
+
   get image() {
     return this._image;
   }
@@ -29,16 +33,16 @@ export class Product {
     return this._description;
   }
 
-  getFormattedPrice() {
-    return this._price;
-  }
-
-  getSlug() {
+  get slug() {
     return this._slug;
   }
 
-  getCategory() {
+  get category() {
     return this._category;
+  }
+
+  getFormattedPrice() {
+    return this._price;
   }
 
   isInStock() {

@@ -1,1 +1,20 @@
 @import 'tailwindcss';
+
+/* Font */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@theme {
+  --font-display: 'Instrument Serif', serif;
+  --font-body: 'Geist', sans-serif;
+}
+
+@utility scrollbar-hide {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility expand {
+  transform: scale(1.2);
+}

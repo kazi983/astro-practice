@@ -4,17 +4,19 @@ import ProductCardAstroComponent from '../components/ProductCard.astro';
 import ProductGridAstroComponent from '../components/ProductGrid.astro';
 import { ProductCatalog } from '../models/ProductCatalog';
 
-const products = new ProductCatalog();
+export const products = new ProductCatalog();
 ---
 
 <BaseLayoutAstroComponent>
-  <h1 class="text-9xl">Our<br />product</h1>
+  <main class="mx-auto max-w-6xl px-6 py-12">
+    <h1 class="text-9xl font-display">Our<br />products</h1>
 
-  <ProductGridAstroComponent>
-    {
-      products
-        .getAllProducts()
-        .map((product) => <ProductCardAstroComponent product={product} />)
-    }
-  </ProductGridAstroComponent>
+    <ProductGridAstroComponent>
+      {
+        products
+          .getAllProducts()
+          .map((product) => <ProductCardAstroComponent product={product} />)
+      }
+    </ProductGridAstroComponent>
+  </main>
 </BaseLayoutAstroComponent>

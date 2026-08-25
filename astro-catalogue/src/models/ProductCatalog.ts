@@ -11,11 +11,9 @@ export class ProductCatalog {
     return this.products;
   }
   getProductBySlug(slug: string): Product | undefined {
-    return this.products.filter((product) => product.getSlug() === slug)[0];
+    return this.products.filter((product) => product.slug === slug)[0];
   }
   getProductsByCatalog(category: string): Product[] {
-    return this.products.filter(
-      (product) => product.getCategory() === category,
-    );
+    return this.products.filter((product) => product.category === category);
   }
 }
