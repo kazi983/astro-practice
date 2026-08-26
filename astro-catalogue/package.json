@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "vitest"
+    "test": "vitest",
+    "format": "prettier . --write"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

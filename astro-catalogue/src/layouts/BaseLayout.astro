@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+
+const { title } = Astro.props;
 ---
 
 <!doctype html>
@@ -10,7 +12,7 @@ import '../styles/global.css';
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
-    <title>Products</title>
+    <title>{title}</title>
   </head>
   <body
     class="font-display grid h-dvh w-full grid-rows-[min-content_1fr_min-content] overflow-x-hidden"
