@@ -8,22 +8,16 @@ import { formatProducts, type PriceSortOrder } from '../lib/app';
 
 export const productCatalog = new ProductCatalog();
 const allProducts = productCatalog.getAllProducts();
-const allCategories = [
-  ...new Set(allProducts.map((product) => product.category)),
-];
+const allCategories = [...new Set(allProducts.map((product) => product.category))];
 
 const formattedProducts = formatProducts(allProducts);
 ---
 
 <BaseLayoutAstroComponent>
-  <h1 class="text-4xl font-display">PRODUCTS</h1>
+  <h1 class="font-display text-4xl">PRODUCTS</h1>
 
   <ProductFilter categories={allCategories} />
   <ProductGridAstroComponent>
-    {
-      formattedProducts.map((product) => (
-        <ProductCardAstroComponent product={product} />
-      ))
-    }
+    {formattedProducts.map((product) => <ProductCardAstroComponent product={product} />)}
   </ProductGridAstroComponent>
 </BaseLayoutAstroComponent>

@@ -13,23 +13,19 @@ import '../styles/global.css';
     <title>Products</title>
   </head>
   <body
-    class="font-display h-dvh grid grid-rows-[min-content_1fr_min-content] w-full overflow-x-hidden"
+    class="font-display grid h-dvh w-full grid-rows-[min-content_1fr_min-content] overflow-x-hidden"
   >
-    <header class="max-w-6xl w-full px-6 my-5 mx-auto">
-      <a
-        href="/"
-        id="backButton"
-        class="hidden text-sm text-gray-500 transition hover:text-black"
-      >
+    <header class="mx-auto my-5 w-full max-w-6xl px-6">
+      <a href="/" id="backButton" class="hidden text-sm text-gray-500 transition hover:text-black">
         ← Back
       </a>
     </header>
 
-    <main class="max-w-6xl px-6 py-12 mx-auto flex flex-col">
+    <main class="mx-auto flex max-w-6xl flex-col px-6 py-12">
       <slot />
     </main>
 
-    <footer class="max-w-6xl px-6 pt-5 pb-10 mx-auto">
+    <footer class="mx-auto max-w-6xl px-6 pt-5 pb-10">
       <small>&copy; 2026 Kazi</small>
     </footer>
   </body>

@@ -63,12 +63,7 @@ const { categories } = Astro.props;
             {
               categories.map((category) => (
                 <label class="flex items-center gap-3">
-                  <input
-                    type="checkbox"
-                    name="category"
-                    value={category}
-                    checked
-                  />
+                  <input type="checkbox" name="category" value={category} checked />
                   {category}
                 </label>
               ))
@@ -125,9 +120,7 @@ const { categories } = Astro.props;
   });
 
   const form = document.querySelector('form');
-  const mainSet = document.querySelector(
-    '#product-carousel .product-carousel__set-main',
-  );
+  const mainSet = document.querySelector('#product-carousel .product-carousel__set-main');
 
   const cards = mainSet?.querySelectorAll('.product-card');
 
@@ -179,10 +172,7 @@ const { categories } = Astro.props;
       // Filter by categories
       const category = card.getAttribute('data-category');
 
-      if (!(
-        selectedCategories.length === 0 ||
-        selectedCategories.includes(category ?? '')
-      )) {
+      if (!(selectedCategories.length === 0 || selectedCategories.includes(category ?? ''))) {
         isFiltered = true;
       }
 

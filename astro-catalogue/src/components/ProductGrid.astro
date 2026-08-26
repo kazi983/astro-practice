@@ -1,13 +1,7 @@
-<section class="flex content-center h-full w-full">
+<section class="flex h-full w-full content-center">
   <div class="w-full overflow-visible">
-    <div
-      id="product-carousel"
-      class="flex w-full gap-0.5 overflow-x-auto py-5 scrollbar-hide"
-    >
-      <div
-        id="productContainer"
-        class="product-carousel__set-main flex shrink-0 gap-0.5"
-      >
+    <div id="product-carousel" class="scrollbar-hide flex w-full gap-0.5 overflow-x-auto py-5">
+      <div id="productContainer" class="product-carousel__set-main flex shrink-0 gap-0.5">
         <slot />
       </div>
 
@@ -90,13 +84,7 @@
 
           // Change main set from horizontal carousel to grid
           mainSet?.classList.remove('flex', 'shrink-0');
-          mainSet?.classList.add(
-            'grid',
-            'grid-cols-2',
-            'gap-0.5',
-            'md:grid-cols-5',
-            'w-full',
-          );
+          mainSet?.classList.add('grid', 'grid-cols-2', 'gap-0.5', 'md:grid-cols-5', 'w-full');
 
           // Disable horizontal scrolling
           carousel.classList.remove('overflow-x-auto');
