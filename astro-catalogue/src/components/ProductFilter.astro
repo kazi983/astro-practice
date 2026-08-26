@@ -10,7 +10,7 @@ const { categories } = Astro.props;
   <button
     id="openFilter"
     type="button"
-    class="text-sm tracking-wide transition-opacity hover:opacity-60"
+    class="cursor-pointer text-sm tracking-wide transition-opacity hover:opacity-60"
   >
     FILTER
   </button>
@@ -101,6 +101,8 @@ const { categories } = Astro.props;
 </dialog>
 
 <script>
+  import { sortAndDisplayProducts } from '../lib/product';
+
   const dialog = document.querySelector<HTMLDialogElement>('#filterDialog');
   const openButton = document.querySelector<HTMLButtonElement>('#openFilter');
   const closeButton = document.querySelector<HTMLButtonElement>('#closeFilter');
@@ -122,64 +124,14 @@ const { categories } = Astro.props;
   const form = document.querySelector('form');
   const mainSet = document.querySelector('#product-carousel .product-carousel__set-main');
 
-  const cards = mainSet?.querySelectorAll('.product-card');
+  const cards = mainSet?.querySelectorAll<HTMLElement>('.product-card');
 
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const formData = new FormData(form);
-
-    const selectedSort = formData.get('sort');
-    const selectedItemStatus = formData.get('itemStatus');
-    const selectedCategories = formData.getAll('category');
-
-    // Sort by price
-    const productContainer = document.querySelector('#productContainer');
-
-    if (cards && productContainer && selectedSort) {
-      const sortedCards = [...cards].sort((a, b) => {
-        const priceA = Number(a.getAttribute('data-price'));
-        const priceB = Number(b.getAttribute('data-price'));
-
-        if (selectedSort === 'priceAsc') {
-          return priceA - priceB;
-        }
-
-        if (selectedSort === 'priceDesc') {
-          return priceB - priceA;
-        }
-
-        return 0;
-      });
-
-      sortedCards.forEach((card) => {
-        productContainer.appendChild(card);
-      });
+    if (cards) {
+      sortAndDisplayProducts(form, cards);
     }
-
-    cards?.forEach((card) => {
-      let isFiltered = false;
-
-      // Filter by stock
-      const inStock = card.getAttribute('data-in-stock');
-
-      if (selectedItemStatus === 'inStock' && inStock === 'false') {
-        isFiltered = true;
-      }
-
-      // Filter by categories
-      const category = card.getAttribute('data-category');
-
-      if (!(selectedCategories.length === 0 || selectedCategories.includes(category ?? ''))) {
-        isFiltered = true;
-      }
-
-      if (isFiltered) {
-        card.classList.add('hidden');
-      } else {
-        card.classList.remove('hidden');
-      }
-    });
 
     // Show card info
     cards?.forEach((card) => {

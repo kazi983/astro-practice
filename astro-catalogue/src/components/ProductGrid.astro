@@ -15,74 +15,29 @@
     </div>
 
     <script>
-      const carousel = document.querySelector('#product-carousel');
+      import { createCarousel } from '../lib/carousel';
+
+      const carousel = document.querySelector<HTMLElement>('#product-carousel');
 
       if (carousel) {
-        const mainSet = carousel.querySelector('.product-carousel__set-main');
-
-        const subSets = carousel.querySelectorAll('.product-carousel__set-sub');
-
-        const setWidth = mainSet?.getBoundingClientRect().width ?? 0;
-
-        // Starting from the second set
-        carousel.scrollLeft = setWidth;
-
-        let isFiltered = false;
-
-        // Infinite scroll
-        carousel.addEventListener('scroll', () => {
-          if (isFiltered) return;
-
-          if (carousel.scrollLeft <= 0) {
-            carousel.scrollLeft += setWidth;
-          }
-
-          if (carousel.scrollLeft > setWidth * 2) {
-            carousel.scrollLeft -= setWidth;
-          }
-        });
-
-        // Auto scroll
-        let autoScrolling = true;
-        let lastTime = performance.now();
-
-        const stopAutoScroll = () => {
-          autoScrolling = false;
-        };
-        const startAutoScroll = () => {
-          autoScrolling = true;
-        };
-
-        carousel.addEventListener('mouseenter', stopAutoScroll);
-        carousel.addEventListener('mouseleave', startAutoScroll);
-
-        const autoScroll = (time: number) => {
-          const delta = time - lastTime;
-          lastTime = time;
-
-          if (autoScrolling && !isFiltered) {
-            carousel.scrollLeft += delta * 0.03;
-          }
-
-          requestAnimationFrame(autoScroll);
-        };
-
-        requestAnimationFrame(autoScroll);
+        // Start carousel
+        const carouselController = createCarousel(carousel);
+        carouselController?.start();
 
         // -------------------------
         // Filter mode
         // -------------------------
-
         document.addEventListener('products:filtered', () => {
-          isFiltered = true;
-          autoScrolling = false;
+          // Destroy carousel
+          carouselController?.destroy();
 
-          // Remove duplicate sets
+          const subSets = carousel.querySelectorAll<HTMLElement>('.product-carousel__set-sub');
           subSets.forEach((set) => {
             set.classList.add('hidden');
           });
 
           // Change main set from horizontal carousel to grid
+          const mainSet = carousel.querySelector<HTMLElement>('.product-carousel__set-main');
           mainSet?.classList.remove('flex', 'shrink-0');
           mainSet?.classList.add('grid', 'grid-cols-2', 'gap-0.5', 'md:grid-cols-5', 'w-full');
 
@@ -96,11 +51,14 @@
         });
       }
 
-      // Card animation
+      // -----------------------------
+      // Card Active State
+      // -----------------------------
       const cards = document.querySelectorAll('.product-card');
 
       cards.forEach((card) => {
         card.addEventListener('click', (event) => {
+          // Prevent the document handler from removing the active state when a card is clicked.
           event.stopPropagation();
 
           cards.forEach((card) => {
@@ -111,6 +69,7 @@
         });
       });
 
+      // Remove the active state when clicking outside a product card.
       document.addEventListener('click', () => {
         cards.forEach((card) => {
           card.classList.remove('is-active');
