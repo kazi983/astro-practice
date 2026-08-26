@@ -8,12 +8,13 @@ import '../styles/global.css';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <!-- TODO -->
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <title>Products</title>
   </head>
-  <body class="font-display h-dvh flex flex-col w-full overflow-x-hidden">
+  <body
+    class="font-display h-dvh grid grid-rows-[min-content_1fr_min-content] w-full overflow-x-hidden"
+  >
     <header class="max-w-6xl w-full px-6 my-5 mx-auto">
       <a
         href="/"
@@ -24,13 +25,13 @@ import '../styles/global.css';
       </a>
     </header>
 
-    <!-- main -->
     <main class="max-w-6xl px-6 py-12 mx-auto flex flex-col">
       <slot />
     </main>
-    <!-- <footer>
+
+    <footer class="max-w-6xl px-6 pt-5 pb-10 mx-auto">
       <small>&copy; 2026 Kazi</small>
-    </footer> -->
+    </footer>
   </body>
 </html>
 
