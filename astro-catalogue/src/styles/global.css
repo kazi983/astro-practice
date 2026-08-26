@@ -18,10 +18,12 @@
   transform: scale(1.2);
 }
 
+.product-card.is-active--fix .product-image,
 .product-card.is-active .product-image {
   filter: brightness(0.7);
 }
 
+.product-card.is-active--fix .product-overlay,
 .product-card.is-active .product-overlay {
   opacity: 1;
   pointer-events: auto;
