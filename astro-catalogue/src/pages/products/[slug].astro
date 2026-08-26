@@ -43,13 +43,6 @@ const { product } = Astro.props;
           </span>
           {product.isInStock() ? 'In stock' : 'Out of stock'}
         </p>
-
-        <button
-          disabled={!product.isInStock()}
-          class="mt-8 w-full max-w-md border border-black py-4 text-sm tracking-wide transition hover:bg-black hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          {product.isInStock() ? 'Add to Cart' : 'Sold Out'}
-        </button>
       </div>
     </section>
   </main>
