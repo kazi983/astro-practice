@@ -40,5 +40,12 @@ const { product } = Astro.props;
     >
       Details
     </a>
+
+    <p class="mt-8 text-sm text-white">
+      <span class="mr-2">
+        {product.isInStock() ? '●' : '✕'}
+      </span>
+      {product.isInStock() ? 'In stock' : 'Out of stock'}
+    </p>
   </div>
 </article>
