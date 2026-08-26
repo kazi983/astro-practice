@@ -4,13 +4,13 @@ import ProductCardAstroComponent from '../components/ProductCard.astro';
 import ProductGridAstroComponent from '../components/ProductGrid.astro';
 import ProductFilter from '../components/ProductFilter.astro';
 import { ProductCatalog } from '../models/ProductCatalog';
-import { formatProducts, type PriceSortOrder } from '../lib/app';
+import { getFilteredProducts } from '../lib/app';
 
 export const productCatalog = new ProductCatalog();
 const allProducts = productCatalog.getAllProducts();
 const allCategories = [...new Set(allProducts.map((product) => product.category))];
 
-const formattedProducts = formatProducts(allProducts);
+const formattedProducts = getFilteredProducts(allProducts);
 ---
 
 <BaseLayoutAstroComponent title="Our Products">

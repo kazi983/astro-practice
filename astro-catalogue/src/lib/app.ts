@@ -2,19 +2,15 @@ import { Product } from '../models/Product';
 
 export type PriceSortOrder = 'priceAsc' | 'priceDesc';
 
-interface FormatProductsOptions {
+interface FilterProductsOptions {
   filterOutOutOfStock?: boolean;
-  category?: string[];
+  categories?: string[];
   sortBy?: PriceSortOrder;
 }
 
-export function formatProducts(
+export function getFilteredProducts(
   products: Product[],
-  {
-    filterOutOutOfStock = false,
-    category: categories = [],
-    sortBy: sortBy,
-  }: FormatProductsOptions = {},
+  { filterOutOutOfStock = false, categories = [], sortBy }: FilterProductsOptions = {},
 ): Product[] {
   const filteredProducts = products.reduce((acc: Product[], product) => {
     if (filterOutOutOfStock && !product.isInStock()) {

@@ -1,8 +1,9 @@
 ---
 import BaseLayoutAstroComponent from '../../layouts/BaseLayout.astro';
-import { productCatalog } from '../index.astro';
+import { ProductCatalog } from '../../models/ProductCatalog';
 
 export const getStaticPaths = () => {
+  const productCatalog = new ProductCatalog();
   return productCatalog.getAllProducts().map((product) => {
     return {
       params: { slug: product.slug },
@@ -15,11 +16,11 @@ const { product } = Astro.props;
 ---
 
 <BaseLayoutAstroComponent title={`Product - ${product.title}`}>
-  <main class="max-w-6xRl mx-auto px-6 py-12">
+  <main class="max-w-6xl mx-auto px-6 py-12">
     <section class="grid gap-12 lg:grid-cols-2 lg:gap-20">
       <!-- Product image -->
       <div class="aspect-4/5 overflow-hidden">
-        <img class="h-full w-full object-cover" src={product.image} alt={product.description} />
+        <img class="h-full w-full object-cover" src={product.image} alt={product.title} />
       </div>
 
       <!-- Product information -->
