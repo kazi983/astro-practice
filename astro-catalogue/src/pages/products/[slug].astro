@@ -1,6 +1,5 @@
 ---
 import BaseLayoutAstroComponent from '../../layouts/BaseLayout.astro';
-import type { Product } from '../../models/Product';
 import { productCatalog } from '../index.astro';
 
 export const getStaticPaths = () => {
@@ -19,7 +18,7 @@ const { product } = Astro.props;
   <main class="max-w-6xRl mx-auto px-6 py-12">
     <section class="grid gap-12 lg:grid-cols-2 lg:gap-20">
       <!-- Product image -->
-      <div class="aspect-[4/5] overflow-hidden">
+      <div class="aspect-4/5 overflow-hidden">
         <img class="h-full w-full object-cover" src={product.image} alt={product.description} />
       </div>
 
