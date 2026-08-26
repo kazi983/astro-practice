@@ -193,6 +193,8 @@ const { categories } = Astro.props;
       }
     });
 
+    dialog?.close();
+
     document.dispatchEvent(new CustomEvent('products:filtered'));
   });
 </script>
