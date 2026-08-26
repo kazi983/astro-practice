@@ -19,7 +19,7 @@
 }
 
 .product-card.is-active .product-image {
-  filter: brightness(0.4);
+  filter: brightness(0.7);
 }
 
 .product-card.is-active .product-overlay {

@@ -193,6 +193,11 @@ const { categories } = Astro.props;
       }
     });
 
+    // Show card info
+    cards?.forEach((card) => {
+      card.classList.add('is-active');
+    });
+
     dialog?.close();
 
     document.dispatchEvent(new CustomEvent('products:filtered'));
