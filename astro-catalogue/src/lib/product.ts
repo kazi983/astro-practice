@@ -1,11 +1,5 @@
 export type PriceSortOrder = 'priceAsc' | 'priceDesc';
 
-interface FilterProductsOptions {
-  filterOutOutOfStock?: boolean;
-  categories?: string[];
-  sortBy?: PriceSortOrder;
-}
-
 export function sortAndDisplayProducts(
   form: HTMLFormElement,
   productElement: NodeListOf<HTMLElement>,
@@ -20,22 +14,16 @@ export function sortAndDisplayProducts(
   const productContainer = document.querySelector('#productContainer');
 
   if (productElement && productContainer && selectedSort) {
-    const sortedElements = [...productElement].sort((a, b) => {
-      const priceA = Number(a.getAttribute('data-price'));
-      const priceB = Number(b.getAttribute('data-price'));
+    const direction = selectedSort === 'priceAsc' ? 1 : -1;
+    const elementWithPrice = [...productElement].map((card) => ({
+      card,
+      price: Number(card.getAttribute('data-price')),
+    }));
 
-      if (selectedSort === 'priceAsc') {
-        return priceA - priceB;
-      }
+    elementWithPrice.sort((a, b) => (a.price - b.price) * direction);
 
-      if (selectedSort === 'priceDesc') {
-        return priceB - priceA;
-      }
-
-      return 0;
-    });
-
-    sortedElements.forEach((card) => {
+    // Reorder the cards in the DOM by moving each card to the end in sorted order.
+    elementWithPrice.forEach(({ card }) => {
       productContainer.appendChild(card);
     });
   }
