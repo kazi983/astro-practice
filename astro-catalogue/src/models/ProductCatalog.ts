@@ -15,8 +15,4 @@ export class ProductCatalog {
   getProductBySlug(slug: string): Product | undefined {
     return this.products.find((product) => product.slug === slug);
   }
-
-  getProductsByCategory(category: string): Product[] {
-    return this.products.filter((product) => product.category === category);
-  }
 }
