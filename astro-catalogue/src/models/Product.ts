@@ -27,11 +27,11 @@ export class Product {
     return this.data.description;
   }
 
-  getFormattedPrice() {
-    return new Intl.NumberFormat().format(this.price);
+  get inStock() {
+    return this.data.inStock;
   }
 
-  isInStock() {
-    return this.data.inStock;
+  getFormattedPrice() {
+    return new Intl.NumberFormat().format(this.price);
   }
 }

@@ -39,9 +39,9 @@ const { product } = Astro.props;
 
         <p class="mt-8 text-sm">
           <span class="mr-2">
-            {product.isInStock() ? '●' : '✕'}
+            {product.inStock ? '●' : '✕'}
           </span>
-          {product.isInStock() ? 'In stock' : 'Out of stock'}
+          {product.inStock ? 'In stock' : 'Out of stock'}
         </p>
       </div>
     </section>

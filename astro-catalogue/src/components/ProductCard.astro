@@ -10,7 +10,7 @@ const { product } = Astro.props;
 
 <article
   class="product-card relative shrink-0"
-  data-in-stock={product.isInStock()}
+  data-in-stock={product.inStock}
   data-price={product.price}
   data-category={product.category}
 >
@@ -37,9 +37,9 @@ const { product } = Astro.props;
 
     <p class="mt-8 text-sm text-white">
       <span class="mr-2">
-        {product.isInStock() ? '●' : '✕'}
+        {product.inStock ? '●' : '✕'}
       </span>
-      {product.isInStock() ? 'In stock' : 'Out of stock'}
+      {product.inStock ? 'In stock' : 'Out of stock'}
     </p>
   </div>
 </article>
