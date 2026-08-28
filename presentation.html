@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Catalogue — Presentation</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Tech icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    />
+
+    <style type="text/tailwindcss">
+      @layer components {
+        .slide {
+          @apply relative flex h-dvh min-h-dvh w-screen snap-start flex-col overflow-hidden bg-[#f7f7f5] px-[7vw] py-[5vh];
+        }
+
+        .slide.dark {
+          @apply bg-[#161616] text-[#f5f5f0];
+        }
+
+        .slide-number {
+          @apply absolute right-[6vw] top-[4vh] text-[1.1rem] tracking-[0.12em] text-[#999];
+        }
+
+        .eyebrow {
+          @apply mb-[2vh] text-[1.2rem] uppercase tracking-[0.18em] text-[#888];
+        }
+
+        .tech-item {
+          @apply flex items-center gap-[1.2rem] rounded-2xl border border-[#e5e5e2] bg-white px-[1.5rem] py-[1.3rem];
+        }
+
+        .code-panel {
+          @apply flex min-w-0 flex-col gap-4;
+        }
+
+        .logic-point {
+          @apply flex items-start gap-[1.5rem];
+        }
+
+        .logic-number {
+          @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#222] text-[1.1rem] text-white;
+        }
+
+        .card {
+          @apply flex h-full flex-col gap-8 self-center rounded-2xl bg-[#1e1e1e] p-12;
+        }
+
+        .route-box {
+          @apply h-full rounded-[5px] bg-[#383838] p-8;
+        }
+
+        .url {
+          @apply rounded-[0.8rem] border border-[#ddd] bg-white px-8 py-6 font-mono text-[1.6rem];
+        }
+      }
+
+      :root {
+        --cursor-ring-size: 70px;
+        --cursor-dot-size: 20px;
+      }
+
+      * {
+        cursor: none;
+      }
+
+      .cursor-dot {
+        width: var(--cursor-dot-size);
+        height: var(--cursor-dot-size);
+        background-color: #ffcd36;
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+          height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.3s ease;
+      }
+
+      .cursor-ring {
+        width: var(--cursor-ring-size);
+        height: var(--cursor-ring-size);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: difference;
+        transition:
+          width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+          height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      body.hovering-element .cursor-ring {
+        width: 72px;
+        height: 72px;
+        background-color: #fff;
+        border-color: #fff;
+      }
+
+      body.hovering-element .cursor-dot {
+        width: 0;
+        height: 0;
+        opacity: 0;
+      }
+    </style>
+  </head>
+
+  <body class="m-0 h-full w-full overflow-hidden bg-[#111] font-sans text-[#171717]">
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+    <main
+      class="presentation h-dvh w-screen snap-y snap-mandatory overflow-x-hidden overflow-y-auto scroll-smooth"
+    >
+      <!-- =======================================================
+           SLIDE 1
+           ======================================================= -->
+
+      <section class="slide justify-center">
+        <div class="slide-number">01 / 10</div>
+
+        <div class="eyebrow">WD201 TypeScript Final Project</div>
+
+        <h1
+          class="m-0 max-w-[1000px] text-[clamp(4rem,7vw,8rem)] font-medium leading-[0.95] tracking-[-0.04em]"
+        >
+          Product<br />Catalogue
+        </h1>
+
+        <div class="mt-[4vh] text-[2rem] text-[#777]">
+          A product catalogue built with Astro and TypeScript
+        </div>
+
+        <div class="mt-[7vh] text-[1.2rem] tracking-[0.12em] text-[#999]">
+          Kaoru Kajihara · 2026. 08. 28
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SLIDE 2
+           ======================================================= -->
+      <section class="slide justify-center">
+        <div class="slide-number">02 / 10</div>
+
+        <div class="eyebrow">Overview</div>
+
+        <h2
+          class="m-0 mb-[5vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          What I'll cover
+        </h2>
+
+        <div class="grid max-w-[1100px] grid-cols-1 gap-x-[8vw] gap-y-[1.5rem]">
+          <div class="flex items-center gap-6 text-[1.8rem]">
+            <span class="text-[1.1rem] tracking-[0.12em] text-[#999]">01</span>
+            <span>UI</span>
+          </div>
+
+          <div class="flex items-center gap-6 text-[1.8rem]">
+            <span class="text-[1.1rem] tracking-[0.12em] text-[#999]">02</span>
+            <span>Tech Stack</span>
+          </div>
+
+          <div class="flex items-center gap-6 text-[1.8rem]">
+            <span class="text-[1.1rem] tracking-[0.12em] text-[#999]">03</span>
+            <span>Data Model</span>
+          </div>
+
+          <div class="flex items-center gap-6 text-[1.8rem]">
+            <span class="text-[1.1rem] tracking-[0.12em] text-[#999]">04</span>
+            <span>Type Safety</span>
+          </div>
+
+          <div class="flex items-center gap-6 text-[1.8rem]">
+            <span class="text-[1.1rem] tracking-[0.12em] text-[#999]">05</span>
+            <span>Application Logic</span>
+          </div>
+
+          <div class="flex items-center gap-6 text-[1.8rem]">
+            <span class="text-[1.1rem] tracking-[0.12em] text-[#999]">06</span>
+            <span>Routing</span>
+          </div>
+
+          <div class="flex items-center gap-6 text-[1.8rem]">
+            <span class="text-[1.1rem] tracking-[0.12em] text-[#999]">07</span>
+            <span>Project Structure</span>
+          </div>
+
+          <div class="flex items-center gap-6 text-[1.8rem]">
+            <span class="text-[1.1rem] tracking-[0.12em] text-[#999]">08</span>
+            <span>Improvements in the Future</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SLIDE 2
+           ======================================================= -->
+
+      <section class="slide justify-center">
+        <div class="slide-number">03 / 10</div>
+
+        <div class="eyebrow">01 — UI</div>
+
+        <h2
+          class="m-0 mb-[4vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          The final UI
+        </h2>
+
+        <a
+          class="mt-[1vh] inline-block w-fit border-b border-[#999] pb-[0.3rem] text-[1.7rem] text-[#555] no-underline transition hover:border-[#111] hover:text-[#111]"
+          href="https://201final-kazi.netlify.app/"
+          target="_blank"
+        >
+          201final-kazi.netlify.app
+        </a>
+
+        <p class="mt-[5vh] max-w-[900px] text-[1.8rem] leading-[1.5]">
+          A minimal product catalogue with an auto-scrolling product carousel, product overlays,
+          filtering, and individual product pages.
+        </p>
+      </section>
+
+      <!-- =======================================================
+           SLIDE 3
+           ======================================================= -->
+
+      <section class="slide">
+        <div class="slide-number">04 / 10</div>
+
+        <div class="eyebrow">02 — Tech Stack</div>
+
+        <h2
+          class="m-0 mb-[4vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          Tools & technologies
+        </h2>
+
+        <div
+          class="grid min-h-0 flex-1 grid-cols-[0.8fr_1.2fr] gap-[5vw] max-[1000px]:grid-cols-1 max-[1000px]:gap-8"
+        >
+          <div class="grid grid-cols-2 content-start gap-[1.4rem] max-[1000px]:grid-cols-2">
+            <div class="tech-item">
+              <i class="devicon-astro-plain text-[2.8rem]"></i>
+              <div>
+                <span class="text-[1.45rem] font-medium">Astro</span>
+                <small class="mt-1 block text-[1rem] text-[#888]">Project framework</small>
+              </div>
+            </div>
+
+            <div class="tech-item">
+              <i class="devicon-typescript-plain text-[2.8rem]"></i>
+              <div>
+                <span class="text-[1.45rem] font-medium">TypeScript</span>
+                <small class="mt-1 block text-[1rem] text-[#888]"> Application code</small>
+              </div>
+            </div>
+
+            <div class="tech-item">
+              <i class="devicon-tailwindcss-original text-[2.8rem]"></i>
+              <div>
+                <span class="text-[1.45rem] font-medium">Tailwind CSS</span>
+                <small class="mt-1 block text-[1rem] text-[#888]"
+                  >Practice with a widely used tool
+                </small>
+              </div>
+            </div>
+
+            <div class="tech-item">
+              <i class="devicon-vitest-plain text-[2.8rem]"></i>
+              <div>
+                <span class="text-[1.45rem] font-medium">Vitest</span>
+                <small class="mt-1 block text-[1rem] text-[#888]">Unit testing</small>
+              </div>
+            </div>
+
+            <div class="tech-item">
+              <i class="devicon-prettier-plain text-[2.8rem]"></i>
+              <div>
+                <span class="text-[1.45rem] font-medium">Prettier</span>
+                <small class="mt-1 block text-[1rem] text-[#888]">Code formatting</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex min-w-0 flex-col">
+            <div class="mb-4 text-[1.1rem] uppercase tracking-[0.1em] text-[#888]">
+              package.json
+            </div>
+
+            <pre
+              class="m-0 w-full max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-8 font-mono text-[clamp(0.5rem,1.35vw,0.8rem)] leading-[1.55] whitespace-pre-wrap break-words text-[#d4d4d4]"
+            >{
+  <span class="text-[#9cdcfe]">"dependencies"</span>: {
+    <span class="text-[#9cdcfe]">"astro"</span>:
+      <span class="text-[#ce9178]">"^7.2.4"</span>,
+    <span class="text-[#9cdcfe]">"tailwindcss"</span>:
+      <span class="text-[#ce9178]">"^4.3.3"</span>,
+    <span class="text-[#9cdcfe]">"@tailwindcss/vite"</span>:
+      <span class="text-[#ce9178]">"^4.3.3"</span>,
+  },
+
+  <span class="text-[#9cdcfe]">"devDependencies"</span>: {
+    <span class="text-[#9cdcfe]">"vitest"</span>:
+      <span class="text-[#ce9178]">"^4.1.11"</span>,
+    <span class="text-[#9cdcfe]">"prettier"</span>:
+      <span class="text-[#ce9178]">"^3.9.6"</span>,
+    <span class="text-[#9cdcfe]">"prettier-plugin-astro"</span>:
+      <span class="text-[#ce9178]">"^0.14.1"</span>,
+    <span class="text-[#9cdcfe]">"prettier-plugin-tailwindcss"</span>:
+      <span class="text-[#ce9178]">"^0.8.1"</span>,
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SLIDE 4
+           ======================================================= -->
+
+      <section class="slide">
+        <div class="slide-number">05 / 10</div>
+
+        <div class="eyebrow">03 — Data Model</div>
+
+        <h2
+          class="m-0 mb-[4vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          How I structured the objects
+        </h2>
+
+        <div class="col-span-full">
+          <p class="m-0 mb-[2vh] text-[1.8rem] leading-[1.5] max-[1000px]:text-[1.4rem]">
+            <strong>ProductData</strong> is defined based on the structure of the JSON data.
+          </p>
+
+          <p class="m-0 mb-[2vh] text-[1.8rem] leading-[1.5] max-[1000px]:text-[1.4rem]">
+            The <strong>Product</strong> class wraps that data and provides properties and behaviour
+            for the application.
+          </p>
+
+          <p class="m-0 mb-[2vh] text-[1.8rem] leading-[1.5] max-[1000px]:text-[1.4rem]">
+            <strong>ProductCatalog</strong> manages the collection of Product objects.
+          </p>
+          <ul class="m-0 list-disc pl-8">
+            <li class="mb-3 text-[1.8rem] leading-[1.5]">Encapsulation</li>
+            <li class="text-[1.8rem] leading-[1.5]">Separates the raw data from the objects</li>
+          </ul>
+        </div>
+
+        <div
+          class="grid min-h-0 flex-1 grid-cols-[repeat(5,auto)] content-start gap-2 max-[1000px]:grid-cols-1 max-[1000px]:gap-8 mt-8"
+        >
+          <div class="code-panel">
+            <h3 class="m-0 text-[1.5rem] font-medium">ProductData interface</h3>
+
+            <pre
+              class="m-0 w-full max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-4 font-mono text-[clamp(0.5rem,1.35vw,0.8rem)] leading-[1.55] whitespace-pre-wrap break-words text-[#d4d4d4]"
+            ><span class="text-[#c586c0]">export interface</span> <span class="text-[#4ec9b0]">ProductData</span> {
+  id: <span class="text-[#4ec9b0]">number</span>;
+  title: <span class="text-[#4ec9b0]">string</span>;
+  slug: <span class="text-[#4ec9b0]">string</span>;
+  price: <span class="text-[#4ec9b0]">number</span>;
+  category: <span class="text-[#4ec9b0]">string</span>;
+  image: <span class="text-[#4ec9b0]">string</span>;
+  description: <span class="text-[#4ec9b0]">string</span>;
+  inStock: <span class="text-[#4ec9b0]">boolean</span>;
+}</pre>
+          </div>
+
+          <div class="flex items-center justify-center text-[2rem] text-[#999]">→</div>
+
+          <div class="code-panel">
+            <h3 class="m-0 text-[1.5rem] font-medium">Product class</h3>
+
+            <pre
+              class="m-0 w-full max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-4 font-mono text-[clamp(0.5rem,1.35vw,0.7rem)] leading-[1.55] whitespace-pre-wrap break-words text-[#d4d4d4]"
+            ><span class="text-[#c586c0]">import</span> { <span class="text-[#c586c0]">type</span> <span class="text-[#4ec9b0]">ProductData</span> } <span class="text-[#c586c0]">from</span> <span class="text-[#ce9178]">'../types/Product.interface'</span>;
+
+<span class="text-[#c586c0]">export class</span> <span class="text-[#4ec9b0]">Product</span> {
+  <span class="text-[#dcdcaa]">constructor</span>(<span class="text-[#c586c0]">private readonly</span> <span class="text-[#9cdcfe]">data</span>: <span class="text-[#4ec9b0]">ProductData</span>) {}
+
+  <span class="text-[#c586c0]">get</span> <span class="text-[#dcdcaa]">title</span>()
+
+  ...
+
+  <span class="text-[#c586c0]">get</span> <span class="text-[#dcdcaa]">inStock</span>()
+
+  <span class="text-[#dcdcaa]">getFormatterPrice</span>()
+}</pre>
+          </div>
+
+          <div class="flex items-center justify-center text-[2rem] text-[#999]">→</div>
+
+          <div class="code-panel">
+            <h3 class="m-0 text-[1.5rem] font-medium">ProductCatalog class</h3>
+
+            <pre
+              class="m-0 w-full max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-5 font-mono text-[clamp(0.5rem,1.35vw,0.7rem)] leading-[1.55] whitespace-pre-wrap break-words text-[#d4d4d4]"
+            ><span class="text-[#c586c0]">import</span> { <span class="text-[#4ec9b0]">Product</span> } <span class="text-[#c586c0]">from</span> <span class="text-[#ce9178]">'./Product'</span>;
+<span class="text-[#c586c0]">import</span> <span class="text-[#9cdcfe]">products</span> <span class="text-[#c586c0]">from</span> <span class="text-[#ce9178]">'../data/products.json'</span>;
+
+<span class="text-[#c586c0]">export class</span> <span class="text-[#4ec9b0]">ProductCatalog</span> {
+  <span class="text-[#c586c0]">private readonly</span> <span class="text-[#9cdcfe]">products</span>: <span class="text-[#4ec9b0]">Product</span>[];
+
+  <span class="text-[#dcdcaa]">constructor</span>() {
+    <span class="text-[#c586c0]">this</span>.<span class="text-[#9cdcfe]">products</span> = <span class="text-[#9cdcfe]">products</span>.<span class="text-[#dcdcaa]">map</span>((<span class="text-[#9cdcfe]">item</span>) =&gt; <span class="text-[#c586c0]">new</span> <span class="text-[#4ec9b0]">Product</span>(<span class="text-[#9cdcfe]">item</span>));
+  }
+
+  <span class="text-[#dcdcaa]">getAllProducts</span>(): <span class="text-[#4ec9b0]">Product</span>[] {
+    <span class="text-[#c586c0]">return</span> [...<span class="text-[#c586c0]">this</span>.<span class="text-[#9cdcfe]">products</span>];
+  }
+
+  <span class="text-[#dcdcaa]">getProductBySlug</span>(<span class="text-[#9cdcfe]">slug</span>: <span class="text-[#4ec9b0]">string</span>): <span class="text-[#4ec9b0]">Product</span> | <span class="text-[#4ec9b0]">undefined</span> {
+    <span class="text-[#c586c0]">return</span> <span class="text-[#c586c0]">this</span>.<span class="text-[#9cdcfe]">products</span>.<span class="text-[#dcdcaa]">find</span>((<span class="text-[#9cdcfe]">product</span>) =&gt; <span class="text-[#9cdcfe]">product</span>.<span class="text-[#9cdcfe]">slug</span> === <span class="text-[#9cdcfe]">slug</span>);
+  }
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SLIDE 5
+           ======================================================= -->
+
+      <section class="slide">
+        <div class="slide-number">06 / 10</div>
+
+        <div class="eyebrow">04 — Type Safety</div>
+
+        <h2
+          class="m-0 mb-[4vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          Interfaces & type annotations
+        </h2>
+
+        <div
+          class="grid min-h-0 flex-1 grid-cols-2 gap-x-8 gap-y-2 max-[1000px]:grid-cols-1 max-[1000px]:gap-8"
+        >
+          <div class="code-panel row-start-1 row-end-3">
+            <h3 class="m-0 text-[1.6rem] font-medium text-[#666]">ProductData interface</h3>
+
+            <pre
+              class="m-0 w-full max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-8 font-mono text-[clamp(0.5rem,1.35vw,0.8rem)] leading-[1.55] whitespace-pre-wrap break-words text-[#d4d4d4]"
+            ><span class="text-[#c586c0]">export interface</span> <span class="text-[#4ec9b0]">ProductData</span> {
+  id: <span class="text-[#4ec9b0]">number</span>;
+  title: <span class="text-[#4ec9b0]">string</span>;
+  slug: <span class="text-[#4ec9b0]">string</span>;
+  price: <span class="text-[#4ec9b0]">number</span>;
+  category: <span class="text-[#4ec9b0]">string</span>;
+  image: <span class="text-[#4ec9b0]">string</span>;
+  description: <span class="text-[#4ec9b0]">string</span>;
+  inStock: <span class="text-[#4ec9b0]">boolean</span>;
+}</pre>
+            <ul class="m-0 list-disc pl-8">
+              <li class="mb-6 text-[1.8rem] leading-[1.5] max-[1000px]:text-[1.4rem]">
+                TypeScript checks if the product data has the expected fields and types.
+              </li>
+            </ul>
+          </div>
+
+          <div class="code-panel">
+            <h3 class="m-0 text-[1.6rem] font-medium text-[#666]">Explicit component props</h3>
+
+            <pre
+              class="m-0 w-full max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-8 font-mono text-[clamp(0.5rem,1.35vw,0.8rem)] leading-[1.55] whitespace-pre-wrap break-words text-[#d4d4d4]"
+            >
+<span class="text-[#a6a6a6]">// /components/ProductCard.astro</span>
+<span class="text-[#c586c0]">interface</span> <span class="text-[#4ec9b0]">Props</span> {
+  product: <span class="text-[#4ec9b0]">Product</span>;
+}
+
+<span class="text-[#c586c0]">const</span> { product } = Astro.props;</pre>
+
+            <ul class="m-0 list-disc pl-8">
+              <li class="mb-6 text-[1.8rem] leading-[1.5] max-[1000px]:text-[1.4rem]">
+                Components clearly define what they receive.
+              </li>
+            </ul>
+          </div>
+          <div class="code-panel">
+            <h3 class="m-0 text-[1.6rem] font-medium text-[#666]">Explicit component props</h3>
+
+            <pre
+              class="m-0 w-full max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-8 font-mono text-[clamp(0.5rem,1.35vw,0.8rem)] leading-[1.55] whitespace-pre-wrap break-words text-[#d4d4d4]"
+            >
+<span class="text-[#a6a6a6]">// /lib/product</span>
+<span class="text-[#c586c0]">type</span> <span class="text-[#4ec9b0]">PriceSortOrder</span> = 'priceAsc' | 'priceDesc';</pre>
+
+            <ul class="m-0 list-disc pl-8">
+              <li class="mb-6 text-[1.8rem] leading-[1.5] max-[1000px]:text-[1.4rem]">
+                Type aliases are used where a value has a limited set of options.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           Directory Structure
+           ======================================================= -->
+
+      <section class="slide dark justify-center">
+        <div class="eyebrow">04 — Type Safety</div>
+
+        <h2
+          class="m-0 mb-[4vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          Project structure
+        </h2>
+
+        <pre
+          class="max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-10 font-mono leading-[1.65] text-[#d4d4d4]"
+        ><span class="text-[#9cdcfe]">src/</span>
+├── <span class="text-[#9cdcfe]">models/</span>
+│   ├── <span class="text-[#ce9178]">Product.ts</span>             <---
+│   └── <span class="text-[#ce9178]">ProductCatalog.ts</span>      <---
+│
+├── <span class="text-[#9cdcfe]">types/</span>
+│   └── <span class="text-[#ce9178]">Product.interface.ts</span>   <---
+│
+├── <span class="text-[#9cdcfe]">components/</span>
+│   ├── <span class="text-[#ce9178]">ProductCard.astro</span>
+│   ├── <span class="text-[#ce9178]">ProductFilter.astro</span>
+│   └── <span class="text-[#ce9178]">ProductGrid.astro</span>
+│
+├── <span class="text-[#9cdcfe]">lib/</span>
+│   ├── <span class="text-[#ce9178]">carousel.ts</span>
+│   └── <span class="text-[#ce9178]">product.ts</span>
+│
+├── <span class="text-[#9cdcfe]">pages/</span>
+│   ├── <span class="text-[#ce9178]">index.astro</span>
+│   ├── <span class="text-[#ce9178]">404.astro</span>
+│   └── <span class="text-[#9cdcfe]">products/</span>
+│       └── <span class="text-[#ce9178]">[slug].astro</span>
+│
+└── <span class="text-[#9cdcfe]">styles/</span>
+    └── <span class="text-[#ce9178]">global.css</span></pre>
+      </section>
+
+      <!-- =======================================================
+           SLIDE 6
+           ======================================================= -->
+
+      <section class="slide">
+        <div class="slide-number">07 / 10</div>
+
+        <div class="eyebrow">05 — Logic</div>
+
+        <h2
+          class="m-0 mb-[4vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          Application logic
+        </h2>
+
+        <div class="grid min-h-0 flex-1">
+          <div class="flex flex-col justify-center gap-8">
+            <div class="logic-point">
+              <div class="logic-number">1</div>
+
+              <p class="m-0 text-[1.5rem] leading-[1.5]">
+                <strong>ProductCatalog</strong> creates and manages Product objects from the JSON
+                data.
+              </p>
+            </div>
+
+            <div class="logic-point">
+              <div class="logic-number">2</div>
+
+              <p class="m-0 text-[1.5rem] leading-[1.5]">
+                <strong>sortAndDisplayProducts()</strong> handles price sorting and filtering on the
+                client side.
+              </p>
+            </div>
+
+            <div class="logic-point">
+              <div class="logic-number">3</div>
+
+              <p class="m-0 text-[1.5rem] leading-[1.5]">
+                <strong>Carousel functionality</strong> controls auto-scrolling, looping,
+                pause-on-hover, and cleanup.
+              </p>
+            </div>
+          </div>
+
+          <div class="self-center rounded-2xl border border-[#ddd] bg-white p-12">
+            <strong class="mb-8 inline-block text-[2rem]"> sortAndDisplayProducts() </strong>
+
+            <p class="m-0 text-[1.4rem] leading-[1.5] text-[#777]">
+              <strong class="text-[1.5rem] text-[#171717]">Sort</strong> - Sorts product elements by
+              price and updates their order in the DOM.
+            </p>
+
+            <p class="m-0 mt-6 text-[1.4rem] leading-[1.5] text-[#777]">
+              <strong class="text-[1.5rem] text-[#171717]">Filter</strong> - Filters product
+              elements by categories and stock status and controls their visibility.
+            </p>
+
+            <p class="m-0 mt-6 text-[1.4rem] leading-[1.5] text-[#777]">
+              <small class="text-[1rem]">
+                * Client-side filtering is sufficient for the current dataset. Server-side filtering
+                would be considered for a larger dataset.
+              </small>
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- =======================================================
+           Directory Structure
+           ======================================================= -->
+
+      <section class="slide dark justify-center">
+        <div class="eyebrow">05 — Logic</div>
+
+        <h2
+          class="m-0 mb-[4vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          Project structure
+        </h2>
+
+        <pre
+          class="max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-10 font-mono leading-[1.65] text-[#d4d4d4]"
+        ><span class="text-[#9cdcfe]">src/</span>
+├── <span class="text-[#9cdcfe]">models/</span>
+│   ├── <span class="text-[#ce9178]">Product.ts</span>
+│   └── <span class="text-[#ce9178]">ProductCatalog.ts</span>   <--- Product catalog management
+│
+├── <span class="text-[#9cdcfe]">types/</span>
+│   └── <span class="text-[#ce9178]">Product.interface.ts</span>
+│
+├── <span class="text-[#9cdcfe]">components/</span>
+│   ├── <span class="text-[#ce9178]">ProductCard.astro</span>
+│   ├── <span class="text-[#ce9178]">ProductFilter.astro</span>
+│   └── <span class="text-[#ce9178]">ProductGrid.astro</span>
+│
+├── <span class="text-[#9cdcfe]">lib/</span>
+│   ├── <span class="text-[#ce9178]">carousel.ts</span>         <--- Carousel logic
+│   └── <span class="text-[#ce9178]">product.ts</span>          <--- Product element handling
+│
+├── <span class="text-[#9cdcfe]">pages/</span>
+│   ├── <span class="text-[#ce9178]">index.astro</span>
+│   ├── <span class="text-[#ce9178]">404.astro</span>
+│   └── <span class="text-[#9cdcfe]">products/</span>
+│       └── <span class="text-[#ce9178]">[slug].astro</span>
+│
+└── <span class="text-[#9cdcfe]">styles/</span>
+    └── <span class="text-[#ce9178]">global.css</span></pre>
+      </section>
+
+      <!-- =======================================================
+           SLIDE 7
+           ======================================================= -->
+
+      <section class="slide">
+        <div class="slide-number">08 / 10</div>
+
+        <div class="eyebrow">06 — Routing</div>
+
+        <h2
+          class="m-0 mb-[4vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          Dynamic routes with slugs
+        </h2>
+
+        <div
+          class="grid min-h-0 flex-1 grid-cols-[0.9fr_1.1fr] items-center gap-[5vw] max-[1000px]:grid-cols-1 max-[1000px]:gap-8"
+        >
+          <div class="flex flex-col gap-4 h-full">
+            <pre
+              class="m-0 w-full max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-8 font-mono text-[clamp(0.5rem,1.35vw,0.8rem)] leading-[1.55] whitespace-pre-wrap break-words text-[#d4d4d4]"
+            ><span class="text-[#a6a6a6]">// /data/product.json</span>
+{
+  "id": 1,
+  "title": "Gold Ring Classic",
+  <span class="text-[#c586c0]">"slug": "gold-ring-classic",</span>
+  ...
+},
+{
+  "id": 2,
+  "title": "Diamond Engagement Ring",
+  <span class="text-[#c586c0]">"slug": "diamond-engagement-ring",</span>
+  ...
+},
+...
+            </pre>
+
+            <pre
+              class="m-0 w-full max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-8 font-mono text-[clamp(0.5rem,1.35vw,0.8rem)] leading-[1.55] whitespace-pre-wrap break-words text-[#d4d4d4]"
+            ><span class="text-[#a6a6a6]">// /pages/products/[slug].astro</span>
+<span class="text-[#c586c0]">export const</span> <span class="text-[#dcdcaa]">getStaticPaths</span> = () =&gt; {
+  <span class="text-[#c586c0]">const</span> catalog = <span class="text-[#c586c0]">new</span> ProductCatalog();
+
+  <span class="text-[#c586c0]">return</span> catalog
+    .getAllProducts()
+    .map((product) =&gt; ({
+      params: { slug: product.slug },
+      props: { product }
+    }));
+};
+          </pre>
+          </div>
+
+          <div class="flex flex-col gap-4 h-full">
+            <p class="text-[1.8rem] leading-[1.5] text-[#777] max-[1000px]:text-[1.4rem]">
+              Astro generates a page for each product using its slug.
+            </p>
+
+            <div class="url">/products/<span class="text-[#c586c0]">gold-ring-classic</span></div>
+
+            <div class="url">
+              /products/<span class="text-[#c586c0]">diamond-engagement-ring</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SLIDE 8
+           ======================================================= -->
+
+      <section class="slide dark justify-center">
+        <div class="slide-number">09 / 10</div>
+
+        <div class="eyebrow">07 — Project Structure</div>
+
+        <h2
+          class="m-0 mb-[4vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          Project structure
+        </h2>
+
+        <pre
+          class="max-w-full overflow-hidden rounded-2xl bg-[#1e1e1e] p-10 font-mono leading-[1.65] text-[#d4d4d4]"
+        ><span class="text-[#9cdcfe]">src/</span>
+├── <span class="text-[#9cdcfe]">models/</span>
+│   ├── <span class="text-[#ce9178]">Product.ts</span>
+│   └── <span class="text-[#ce9178]">ProductCatalog.ts</span>   
+│
+├── <span class="text-[#9cdcfe]">types/</span>
+│   └── <span class="text-[#ce9178]">Product.interface.ts</span>
+│
+├── <span class="text-[#9cdcfe]">components/</span>
+│   ├── <span class="text-[#ce9178]">ProductCard.astro</span>
+│   ├── <span class="text-[#ce9178]">ProductFilter.astro</span>
+│   └── <span class="text-[#ce9178]">ProductGrid.astro</span>
+│
+├── <span class="text-[#9cdcfe]">lib/</span>
+│   ├── <span class="text-[#ce9178]">carousel.ts</span>         
+│   └── <span class="text-[#ce9178]">product.ts</span>          
+│
+├── <span class="text-[#9cdcfe]">pages/</span>
+│   ├── <span class="text-[#ce9178]">index.astro</span>
+│   ├── <span class="text-[#ce9178]">404.astro</span>
+│   └── <span class="text-[#9cdcfe]">products/</span>
+│       └── <span class="text-[#ce9178]">[slug].astro</span>   <--- 
+│
+└── <span class="text-[#9cdcfe]">styles/</span>
+    └── <span class="text-[#ce9178]">global.css</span></pre>
+      </section>
+
+      <!-- =======================================================
+     SLIDE 9
+     ======================================================= -->
+
+      <section class="slide dark" id="slide-9">
+        <span class="slide-number">10 / 10</span>
+
+        <div class="eyebrow">08 — Looking Ahead</div>
+
+        <h2
+          class="m-0 mb-[4vh] text-[clamp(3rem,5vw,5.5rem)] font-medium leading-none tracking-[-0.035em]"
+        >
+          Future Improvements
+        </h2>
+
+        <div class="flex-1">
+          <div class="grid grid-cols-2 gap-8">
+            <!-- Category-based routes -->
+            <div class="card border border-[#2c2c2c] bg-[#1e1e1e]">
+              <div class="logic-point">
+                <div class="logic-number bg-[#303030] text-[#f5f5f0]">1</div>
+
+                <h3 class="m-0 text-[2rem] font-bold">Category-based routes</h3>
+              </div>
+
+              <div class="flex flex-1 items-center justify-center">
+                <img class="w-full" src="presentation-image.png" alt="" />
+              </div>
+
+              <ul class="m-0 list-disc pl-8">
+                <li class="mb-3 leading-[1.5] text-[1.2rem]">/products/rings</li>
+                <li class="mb-3 leading-[1.5] text-[1.2rem]">/products/necklaces</li>
+                <li class="mb-3 leading-[1.5] text-[1.2rem]">/products/bracelets</li>
+                <li class="mb-3 leading-[1.5] text-[1.2rem]">
+                  For better navigation for larger data
+                </li>
+              </ul>
+            </div>
+
+            <div class="card border border-[#2c2c2c] bg-[#1e1e1e]">
+              <!-- SSR -->
+              <div class="logic-point">
+                <div class="logic-number bg-[#303030] text-[#f5f5f0]">2</div>
+
+                <h3 class="m-0 text-[2rem] font-bold">Explore Server-Side Rendering</h3>
+              </div>
+
+              <!-- SSG -->
+              <div class="grid grid-cols-[auto_1fr_auto_1fr] items-center gap-4">
+                <h4 class="m-0 text-[#999]">SSG:</h4>
+
+                <div class="route-box border border-[#333] bg-[#292929]">
+                  <strong
+                    class="block border-b border-[#444] p-[3px] text-[1.8rem] font-normal text-[#f5f5f0]"
+                  >
+                    Build
+                  </strong>
+
+                  <p class="text-[1.25rem] leading-[1.5] text-[#999]">Generate page</p>
+                </div>
+
+                <div class="text-[1.8rem] text-[#888]">→</div>
+
+                <div class="route-box border border-[#333] bg-[#292929]">
+                  <strong
+                    class="block border-b border-[#444] p-[3px] text-[1.8rem] font-normal text-[#f5f5f0]"
+                  >
+                    Client
+                  </strong>
+
+                  <p class="text-[1.25rem] leading-[1.5] text-[#999]">Display page</p>
+                </div>
+              </div>
+
+              <!-- SSR -->
+              <div class="grid grid-cols-[auto_1fr_auto_1fr] items-center gap-4">
+                <h4 class="m-0 text-[#999]">SSR:</h4>
+
+                <div class="route-box border border-[#333] bg-[#292929]">
+                  <strong
+                    class="block border-b border-[#444] p-[3px] text-[1.8rem] font-normal text-[#f5f5f0]"
+                  >
+                    Client
+                  </strong>
+
+                  <p class="text-[1.25rem] leading-[1.5] text-[#999]">Request page</p>
+                </div>
+
+                <div class="text-[1.8rem] text-[#888]">→</div>
+
+                <div class="route-box border border-[#333] bg-[#292929]">
+                  <strong
+                    class="block border-b border-[#444] p-[3px] text-[1.8rem] font-normal text-[#f5f5f0]"
+                  >
+                    Server
+                  </strong>
+
+                  <p class="text-[1.25rem] leading-[1.5] text-[#999]">Render page</p>
+                </div>
+              </div>
+              <ul class="m-0 list-disc pl-8">
+                <li class="mb-3 leading-[1.5] text-[1.2rem]">For more dynamic data</li>
+                <li class="mb-3 leading-[1.5] text-[1.2rem]">For more frequently changing data</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const presentation = document.querySelector('.presentation');
+
+      document.addEventListener('keydown', (event) => {
+        const slides = [...document.querySelectorAll('.slide')];
+        const current = Math.round(presentation.scrollTop / window.innerHeight);
+
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight' || event.key === 'PageDown') {
+          event.preventDefault();
+
+          const next = Math.min(current + 1, slides.length - 1);
+
+          slides[next].scrollIntoView({
+            behavior: 'smooth',
+          });
+        }
+
+        if (event.key === 'ArrowUp' || event.key === 'ArrowLeft' || event.key === 'PageUp') {
+          event.preventDefault();
+
+          const previous = Math.max(current - 1, 0);
+
+          slides[previous].scrollIntoView({
+            behavior: 'smooth',
+          });
+        }
+
+        if (event.key === 'Home') {
+          event.preventDefault();
+
+          slides[0].scrollIntoView({
+            behavior: 'smooth',
+          });
+        }
+
+        if (event.key === 'End') {
+          event.preventDefault();
+
+          slides[slides.length - 1].scrollIntoView({
+            behavior: 'smooth',
+          });
+        }
+      });
+
+      function createParticle(x, y) {
+        var size = Math.random() * 50 + 10;
+
+        x -= size / 2;
+        y -= size / 2;
+
+        var particle = document.createElement('div');
+        document.body.appendChild(particle);
+
+        TweenMax.set(particle, {
+          x: x,
+          y: y,
+          width: size,
+          height: size,
+          background: function () {
+            return `hsl(${Math.random() * 90 + 200}, 50%, 50%)`;
+          },
+        });
+        TweenMax.to(particle, Math.random() * 2 + 1, {
+          x: x + (Math.random() - 0.5) * 200,
+          y: y + (Math.random() - 0.5) * 200,
+          opacity: 0,
+          scale: 0,
+          ease: Power2.easeOut,
+          onComplete: function () {
+            document.body.removeChild(particle);
+          },
+        });
+      }
+
+      const body = document.body;
+      const cursorDot = document.getElementById('cursor-dot');
+      const cursorRing = document.getElementById('cursor-ring');
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let ringX = mouseX;
+      let ringY = mouseY;
+      let dotX = mouseX;
+      let dotY = mouseY;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function tick() {
+        const ringEase = 0.2;
+        ringX += (mouseX - ringX) * ringEase;
+        ringY += (mouseY - ringY) * ringEase;
+
+        const dotEase = 0.35;
+        dotX += (mouseX - dotX) * dotEase;
+        dotY += (mouseY - dotY) * dotEase;
+
+        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+        cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%)`;
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+
+      function setupHoverListeners() {
+        const interactiveElements = document.querySelectorAll('.interactive-element');
+        interactiveElements.forEach((el) => {
+          if (el.dataset.listenersAttached) return;
+
+          el.addEventListener('mouseenter', () => {
+            body.classList.add('hovering-element');
+          });
+
+          el.addEventListener('mouseleave', () => {
+            body.classList.remove('hovering-element');
+          });
+
+          el.dataset.listenersAttached = 'true';
+        });
+      }
+
+      setupHoverListeners();
+
+      document.addEventListener('mouseleave', () => {
+        cursorDot.style.opacity = '0';
+        cursorRing.style.opacity = '0';
+      });
+
+      document.addEventListener('mouseenter', () => {
+        cursorDot.style.opacity = '1';
+        cursorRing.style.opacity = '1';
+      });
+    </script>
+  </body>
+</html>
