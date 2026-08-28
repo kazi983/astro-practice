@@ -1,4 +1,11 @@
 ---
+import type { PriceSortOrder } from '../lib/product';
+
+const sortOptions: {value:PriceSortOrder, label: string}[] = [
+  {value:'priceAsc', label:'Price: Low → High'},
+  {value:'priceDesc', label:'Price: High → Low'},
+];
+
 interface Props {
   categories: string[];
 }
@@ -44,15 +51,14 @@ const { categories } = Astro.props;
               Recommended
             </label>
 
-            <label class="flex items-center gap-3">
-              <input type="radio" name="sort" value="priceAsc" />
-              Price: Low → High
-            </label>
-
-            <label class="flex items-center gap-3">
-              <input type="radio" name="sort" value="priceDesc" />
-              Price: High → Low
-            </label>
+            {
+              sortOptions.map((option)=>(
+                <label class="flex items-center gap-3">
+                  <input type="radio" name="sort" value={option.value} />
+                  {option.label}
+                </label>
+              ))
+            }
           </div>
         </fieldset>
 
