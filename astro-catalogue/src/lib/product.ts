@@ -1,19 +1,23 @@
 export type PriceSortOrder = 'priceAsc' | 'priceDesc';
 
+/**
+ *
+ * Sort by a selected price option.
+ * @param form - A HTMLFormElement includes sort input elements.
+ * @param productElement - A list of HTMLElement of products.
+ * @param container - A parent HTMLElement of the productElements
+ */
 export function sortAndDisplayProducts(
   form: HTMLFormElement,
   productElement: NodeListOf<HTMLElement>,
+  container: HTMLElement,
 ) {
   const formData = new FormData(form);
-
   const selectedSort = formData.get('sort');
-  const selectedItemStatus = formData.get('itemStatus');
-  const selectedCategories = formData.getAll('category');
 
   // Sort by price
-  const productContainer = document.querySelector('#productContainer');
 
-  if (productElement && productContainer && selectedSort) {
+  if (selectedSort) {
     const direction = selectedSort === 'priceAsc' ? 1 : -1;
     const elementWithPrice = [...productElement].map((card) => ({
       card,
@@ -24,12 +28,26 @@ export function sortAndDisplayProducts(
 
     // Reorder the cards in the DOM by moving each card to the end in sorted order.
     elementWithPrice.forEach(({ card }) => {
-      productContainer.appendChild(card);
+      container.appendChild(card);
     });
   }
+}
+
+/**
+ * Filter by selected stock options and categories.
+ * @param form - HTMLFormElement includes itemStatus and category input elements.
+ * @param productElement - A list of HTMLElement of products.
+ */
+export function filterAndDisplayProducts(
+  form: HTMLFormElement,
+  productElement: NodeListOf<HTMLElement>,
+) {
+  const formData = new FormData(form);
+  const selectedItemStatus = formData.get('itemStatus');
+  const selectedCategories = formData.getAll('category');
 
   // Filter
-  productElement?.forEach((element) => {
+  productElement.forEach((element) => {
     let isFiltered = false;
 
     // Filter by stock

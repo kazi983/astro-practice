@@ -107,7 +107,7 @@ const { categories } = Astro.props;
 </dialog>
 
 <script>
-  import { sortAndDisplayProducts } from '../lib/product';
+  import { sortAndDisplayProducts,filterAndDisplayProducts } from '../lib/product';
 
   const dialog = document.querySelector<HTMLDialogElement>('#filterDialog');
   const openButton = document.querySelector<HTMLButtonElement>('#openFilter');
@@ -135,8 +135,10 @@ const { categories } = Astro.props;
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    if (cards) {
-      sortAndDisplayProducts(form, cards);
+    const container = document.querySelector<HTMLElement>('#productContainer')
+    if (cards&& container) {
+      sortAndDisplayProducts(form, cards,container);
+      filterAndDisplayProducts(form, cards);
     }
 
     // Show card info
